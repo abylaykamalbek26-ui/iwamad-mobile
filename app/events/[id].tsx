@@ -5,9 +5,11 @@ import {
   StyleSheet,
   ActivityIndicator,
   Pressable,
+  ScrollView,
 } from 'react-native';
 import { useEvents } from '../../src/hooks/useEvents';
 import { HolidayNote } from '../../src/components/HolidayNote';
+import { ChatPanel } from '../../src/components/ChatPanel';
 
 export default function EventDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -47,19 +49,24 @@ export default function EventDetailScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.scrollContent}
+    >
       <Stack.Screen options={{ title: event.title }} />
       <Text style={styles.title}>{event.title}</Text>
       <Text>{event.date}</Text>
       <HolidayNote date={event.date} />
       <Text>{event.place}</Text>
       <Text>Seats: {event.seats}</Text>
-    </View>
+      <ChatPanel eventId={event.id} eventTitle={event.title} />
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, alignItems: 'center', justifyContent: 'center' },
+  scrollContent: { padding: 16, paddingTop: 24 },
   title: { fontSize: 24, fontWeight: 'bold', marginBottom: 10 },
   statusText: { marginTop: 12, fontSize: 16 },
   errorTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 8 },
